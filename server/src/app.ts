@@ -10,6 +10,11 @@ import { errorHandler } from './middleware/errorHandler.js';
 const app = express();
 
 app.use(cors());
+// Process liveness only; it does not query the database or external services.
+app.get('/api/health', (_req, res) => {
+  res.set('Cache-Control', 'no-store').status(200).json({ status: 'ok' });
+});
+
 app.use(express.json());
 
 app.use('/api/auth', authRoutes);
